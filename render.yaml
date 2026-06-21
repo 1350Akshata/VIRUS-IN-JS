@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: virus-in-js
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: node src/server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: info
+      - key: WORKSPACE_ROOT
+        value: /var/data/workspace
+      - key: MAX_FILE_BYTES
+        value: "10485760"
+    disk:
+      name: virus-in-js-data
+      mountPath: /var/data
+      sizeGB: 1

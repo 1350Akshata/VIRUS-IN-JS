@@ -1,18 +1,41 @@
 {
   "name": "virus-in-js",
-  "version": "1.1.0",
-  "description": "Enterprise-grade System Diagnostics & Workspace Safe File Manager Engine",
-  "main": "index.js",
+  "version": "2.0.0",
+  "description": "System diagnostics aggregator and secure, sandboxed workspace file manager with snapshots, integrity verification, and audit trail.",
+  "main": "src/index.js",
   "bin": {
-    "virus": "./index.js"
+    "virus-in-js": "bin/cli.js"
   },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
-    "start": "node index.js",
-    "test": "node test.js",
-    "test:coverage": "node --experimental-test-coverage test.js"
+    "start": "node bin/cli.js",
+    "serve": "node src/server.js",
+    "test": "node --test",
+    "test:coverage": "node --test --experimental-test-coverage",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
+  "keywords": [
+    "system-info",
+    "diagnostics",
+    "file-manager",
+    "security",
+    "sandbox",
+    "snapshot",
+    "cli",
+    "integrity",
+    "audit"
+  ],
   "engines": {
     "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.13.0"
   },
   "license": "MIT"
 }
